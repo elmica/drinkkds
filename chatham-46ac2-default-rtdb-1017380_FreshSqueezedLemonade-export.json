@@ -1,0 +1,24 @@
+{
+  "attributes": {
+    "crackers": 0,
+    "forks": 0,
+    "ketchup": 0,
+    "knives": 0,
+    "napkins": 0,
+    "pickles": 0,
+    "saltpepper": 0,
+    "spoons": 0,
+    "straw": 1
+  },
+  "fingerprint": "1017380_FreshSqueezedLemonade",
+  "item_type": "Cold",
+  "key": "FreshSqueezedLemo",
+  "name": "Fresh-Squeezed Lemonade",
+  "price": 500,
+  "printed": true,
+  "quantity": 1,
+  "station": "Sandwich1",
+  "time_selected": 1772301932221,
+  "unit_price": 500,
+  "working": true
+}

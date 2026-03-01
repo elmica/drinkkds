@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>KDS Kiosk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-header">KDS Login</div>
+    <div class="login-email">mb.codingtest@gmail.com</div>
+    <div class="login-password" id="login-password-display">••••••</div>
+    <div class="login-keypad">
+      <button type="button" class="keypad-btn" data-key="1">1</button>
+      <button type="button" class="keypad-btn" data-key="2">2</button>
+      <button type="button" class="keypad-btn" data-key="3">3</button>
+      <button type="button" class="keypad-btn" data-key="4">4</button>
+      <button type="button" class="keypad-btn" data-key="5">5</button>
+      <button type="button" class="keypad-btn" data-key="6">6</button>
+      <button type="button" class="keypad-btn" data-key="7">7</button>
+      <button type="button" class="keypad-btn" data-key="8">8</button>
+      <button type="button" class="keypad-btn" data-key="9">9</button>
+      <button type="button" class="keypad-btn" data-key="back">⌫</button>
+      <button type="button" class="keypad-btn" data-key="0">0</button>
+      <button type="button" class="keypad-btn keypad-enter" data-key="enter">Enter</button>
+    </div>
+    <div id="login-error" class="login-error" hidden></div>
+  </div>
+
+  <main class="kiosk" id="kiosk-screen" hidden>
+    <a href="settings.html" class="settings-link">Settings</a>
+    <a href="#" id="sign-out-link" class="sign-out-link">Sign out</a>
+    <div class="button-grid">
+      <button id="btn-beverages" class="kiosk-btn" data-category="beverages">
+        <span class="btn-label">Beverages</span>
+        <span class="btn-check" aria-hidden="true"></span>
+      </button>
+      <button id="btn-soups" class="kiosk-btn" data-category="soups">
+        <span class="btn-label">Soups</span>
+        <span class="btn-check" aria-hidden="true"></span>
+      </button>
+      <button id="btn-snacks-takeout" class="kiosk-btn" data-category="snacks-takeout">
+        <span class="btn-label">Snacks Takeout</span>
+        <span class="btn-check" aria-hidden="true"></span>
+      </button>
+      <button id="btn-snacks-delivery" class="kiosk-btn" data-category="snacks-delivery">
+        <span class="btn-label">Snacks Delivery</span>
+        <span class="btn-check" aria-hidden="true"></span>
+      </button>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

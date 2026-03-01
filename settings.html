@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KDS Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="settings-page">
+  <main class="settings">
+    <h1>KDS Settings</h1>
+    <form id="settings-form">
+      <fieldset>
+        <legend>Print Server</legend>
+        <label class="checkbox-label">
+          <input type="checkbox" id="test-mode">
+          Test mode (uses /api/print-dummy/*, renders to PNG and shows preview)
+        </label>
+        <label>
+          Print server URL
+          <input type="text" id="server-url" placeholder="http://192.168.1.10:3001" required>
+        </label>
+        <label>
+          ESC/POS printer (receipt)
+          <select id="escpos-printer">
+            <option value="">— Load printers first —</option>
+          </select>
+        </label>
+        <label>
+          Sticker/Zebra printer
+          <select id="sticker-printer">
+            <option value="">— Load printers first —</option>
+          </select>
+        </label>
+        <button type="button" id="refresh-printers">Refresh printers</button>
+      </fieldset>
+      <fieldset>
+        <legend>Templates</legend>
+        <label>
+          ZPL template (drinks & soups)
+          <p class="hint">Placeholders: {itemName}, {orderNumber}</p>
+          <textarea id="zpl-template" rows="6" placeholder="^XA^FO50,30^ADN,36,20^FD{itemName}^FS^FO50,80^ADN,28,15^FDOrder #{orderNumber}^FS^XZ"></textarea>
+        </label>
+        <label>
+          ESC/POS template (snacks)
+          <p class="hint">Data: station ("Take Out" | "Delivery"), items: [{ name, display_modifiers: [] }]. Use {{station}}, {{#each items}} {{name}}, {{#each display_modifiers}} {{this}} {{/each}} {{/each}}</p>
+          <textarea id="escpos-template" rows="10" placeholder="^^^** {{station}} **&#10;---&#10;{{#each items}}&#10;{{name}}&#10;{{#each display_modifiers}}&#10;{{this}}&#10;{{/each}}&#10;{{/each}}&#10;==="></textarea>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Beverages</legend>
+        <p class="hint">One item per line. Matched by exact name.</p>
+        <textarea id="beverages-list" rows="6" placeholder="Fresh-Squeezed Lemonade&#10;Home-Brewed Unsweetened Iced Tea&#10;..."></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>Soups</legend>
+        <p class="hint">One item per line. Matched by exact name.</p>
+        <textarea id="soups-list" rows="4" placeholder="Chicken Pasta Soup&#10;Vegetable Lentil"></textarea>
+      </fieldset>
+      <button type="submit">Save</button>
+    </form>
+    <p id="settings-status" class="status"></p>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

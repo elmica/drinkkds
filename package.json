@@ -1,0 +1,12 @@
+{
+  "name": "firekds",
+  "version": "1.0.0",
+  "description": "KDS Kiosk Display System",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
